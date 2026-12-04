@@ -1,4 +1,4 @@
-const CACHE_NAME = 'steadypulse60-v2-pwa-v5';
+const CACHE_NAME = 'steadypulse60-v2-pwa-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
