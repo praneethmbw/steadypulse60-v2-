@@ -691,7 +691,7 @@
           <h3 id="wiz-title" class="text-lg font-extrabold text-[var(--foreground)] mt-1">Personalize Your Plan</h3>
           <p id="wiz-subtitle" class="text-xs text-[var(--muted-foreground)] mt-0.5">Answer a few quick questions to auto-calibrate your workouts, intensity &amp; starting weights.</p>
         </div>
-        <button id="btn-wiz-close" onclick="closeOnboardingWizard()" class="text-xs px-2.5 py-1 rounded-lg hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">Skip</button>
+        <button id="btn-wiz-close" onclick="closeOnboardingWizard()" class="hidden text-xs px-2.5 py-1 rounded-lg hover:bg-[var(--secondary)] text-[var(--muted-foreground)]">Close</button>
       </div>
 
       <!-- Progress bar -->
@@ -2828,7 +2828,11 @@ function openOnboardingWizard(isEdit = false) {
   wizStep = 1;
   wizDraft = structuredClone(state.profile || DEFAULT_STATE.profile);
   wizDraft._eq = { ...DEFAULT_STATE.equipment, ...state.equipment };
-  document.getElementById('btn-wiz-close').textContent = isEdit ? 'Close' : 'Skip';
+  const closeBtn = document.getElementById('btn-wiz-close');
+  if (closeBtn) {
+    closeBtn.textContent = 'Close';
+    closeBtn.classList.toggle('hidden', !isEdit);
+  }
   document.getElementById('wiz-name').value = wizDraft.name || '';
   document.getElementById('wiz-age').value = String(wizDraft.age || 38);
   document.getElementById('wiz-weight').value = String(wizDraft.weight || 175);
@@ -2844,8 +2848,7 @@ function openOnboardingWizard(isEdit = false) {
 }
 
 function closeOnboardingWizard() {
-  state.profile.onboarded = true;
-  saveState(true);
+  if (!state.profile || !state.profile.onboarded) return;
   toggleModal('modal-onboarding', false);
 }
 
