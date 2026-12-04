@@ -99,6 +99,16 @@
       color: #FFFFFF;
       font-weight: 700;
     }
+    .goal-banner {
+      background: linear-gradient(135deg, rgba(200, 255, 0, 0.14) 0%, rgba(34, 197, 94, 0.08) 55%, rgba(255, 92, 57, 0.12) 100%);
+      border: 1px solid rgba(200, 255, 0, 0.35);
+      border-left: 4px solid #C8FF00;
+      box-shadow: 0 8px 24px rgba(200, 255, 0, 0.06);
+    }
+    .ring-glow-lime { filter: drop-shadow(0 0 4px rgba(200, 255, 0, 0.45)); }
+    .ring-glow-green { filter: drop-shadow(0 0 4px rgba(34, 197, 94, 0.45)); }
+    .ring-glow-fire { filter: drop-shadow(0 0 4px rgba(255, 92, 57, 0.45)); }
+    .ring-anim { transition: stroke-dasharray 550ms cubic-bezier(0.22, 1, 0.36, 1); }
     @keyframes breathScale {
       0%, 100% { transform: scale(0.78); opacity: 0.72; }
       40% { transform: scale(1.06); opacity: 1; }
@@ -116,22 +126,23 @@
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
-  <div id="app" class="safe-shell max-w-4xl mx-auto space-y-3.5 sm:space-y-5">
+  <div id="app" class="safe-shell max-w-4xl mx-auto space-y-3.5 sm:space-y-4">
 
-    <!-- ================= TOP BAR ================= -->
-    <header class="flex flex-col gap-2.5 sm:gap-3 border-b border-[var(--border)] pb-3 sm:pb-4">
-      <div class="flex items-center justify-between gap-2 min-w-0">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="shrink-0 inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[#C8FF00] text-[#0A0D10] font-extrabold text-sm tracking-tight shadow-sm">SP</span>
-          <h1 class="text-base sm:text-xl font-bold tracking-tight text-[var(--foreground)] whitespace-nowrap truncate">SteadyPulse 60</h1>
-          <span id="header-week-badge" class="shrink-0 whitespace-nowrap text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-md bg-[#FF5C39]/15 text-[#FF5C39] border border-[#FF5C39]/30">Wk 1</span>
+    <!-- ================= TOP BAR (FULL APP NAME + DRIVE SYNC) ================= -->
+    <header class="flex flex-col gap-2.5 border-b border-[var(--border)] pb-3">
+      <div class="flex items-center justify-between gap-1.5">
+        <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+          <span class="shrink-0 inline-flex items-center justify-center w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-[#C8FF00] text-[#0A0D10] font-extrabold text-xs sm:text-sm tracking-tight shadow-sm">SP</span>
+          <h1 class="text-[16px] sm:text-xl font-extrabold tracking-tight text-[var(--foreground)] whitespace-nowrap">SteadyPulse 60</h1>
+          <span id="header-week-badge" class="shrink-0 whitespace-nowrap text-[10px] sm:text-xs font-extrabold px-1.5 py-0.5 rounded-md bg-[#FF5C39]/15 text-[#FF5C39] border border-[#FF5C39]/35 tabular-nums">Wk 1</span>
         </div>
 
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="cycleTheme()" id="btn-theme" title="Switch Dark / Light theme" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]">Dark</button>
-          <button onclick="openDriveSection()" id="btn-drive" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] inline-flex items-center gap-1.5"><span class="drive-dot w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span><span id="drive-header-label">Drive</span></button>
-          <button onclick="openOnboardingWizard(true)" id="btn-profile-pill" title="Customize Plan & Profile" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]">Profile</button>
-          <button onclick="toggleModal('modal-bp-rules', true)" class="whitespace-nowrap text-[11px] sm:text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-[#FF5C39]/40 bg-[#FF5C39]/10 text-[#FF5C39]">BP</button>
+        <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button onclick="openDriveSection()" id="btn-drive" title="Google Drive Sync" class="whitespace-nowrap text-[11px] sm:text-xs font-bold px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] inline-flex items-center gap-1"><span class="drive-dot w-2 h-2 rounded-full bg-[var(--muted-foreground)]"></span><span id="drive-header-label">Drive</span></button>
+          <button onclick="openOnboardingWizard(true)" id="btn-profile-pill" title="Edit Profile &amp; Lifts" aria-label="Edit Profile &amp; Lifts" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]">
+            <svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </button>
+          <button onclick="toggleModal('modal-bp-rules', true)" class="whitespace-nowrap text-[11px] sm:text-xs font-bold px-2 py-1.5 rounded-lg border border-[#FF5C39]/40 bg-[#FF5C39]/10 text-[#FF5C39]">BP</button>
         </div>
       </div>
 
@@ -147,68 +158,61 @@
     </header>
 
     <!-- ================= VIEW 1: WORKOUT PLAN (CLEAN HOME + FOCUSED WORKOUT DETAIL) ================= -->
-    <main id="view-plan" class="space-y-4 fade-in">
+    <main id="view-plan" class="space-y-3.5 fade-in">
 
       <!-- Sub-view 1A: SIMPLIFIED HOME SCREEN -->
-      <div id="plan-home" class="space-y-4">
+      <div id="plan-home" class="space-y-3.5">
 
-        <!-- Objective Banner -->
-        <div class="px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-[#C8FF00] shrink-0"></span>
-            <span class="truncate"><strong class="text-[var(--foreground)]">Goal:</strong> <span id="home-objective-text" class="text-[var(--muted-foreground)]">Improve endurance, agility &amp; mobility</span></span>
-          </div>
-          <span id="home-rpe-cap-pill" class="shrink-0 text-[11px] font-bold px-2 py-0.5 rounded bg-[#22C55E]/15 text-[#22C55E] whitespace-nowrap">RPE ≤ 7</span>
-        </div>
-
-        <!-- 1. MY PROGRESS (Graphical + Smart Grading) -->
-        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold tracking-tight text-[var(--foreground)]">My Progress</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Live grade from your exercise logs &amp; BP-safe pacing</p>
+        <!-- Standout Goal Banner -->
+        <section class="goal-banner rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black uppercase tracking-[0.14em] text-[var(--lime-text)]">Your Goal</span>
+              <span id="home-goal-tag" class="text-[10px] font-semibold text-[var(--muted-foreground)] truncate">· Balanced Mix</span>
             </div>
-            <button onclick="switchView('progress')" class="shrink-0 text-xs font-semibold text-[var(--lime-text)] hover:underline whitespace-nowrap">Full Stats →</button>
+            <p id="home-objective-text" class="text-[13.5px] sm:text-sm font-extrabold text-[var(--foreground)] leading-snug mt-0.5">Improve Endurance, Agility &amp; Mobility</p>
           </div>
+          <span id="home-rpe-cap-pill" class="shrink-0 text-[11px] font-extrabold px-2.5 py-1 rounded-lg bg-[#22C55E]/20 text-[#22C55E] border border-[#22C55E]/40 whitespace-nowrap">RPE ≤ 7</span>
+        </section>
 
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
-            <!-- Grade Ring -->
-            <div class="sm:col-span-4 flex items-center sm:flex-col sm:justify-center gap-3.5 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-              <div id="home-grade-ring" class="shrink-0 w-20 h-20 flex items-center justify-center"></div>
-              <div class="min-w-0 sm:text-center">
-                <div id="home-grade-headline" class="text-sm font-bold text-[var(--foreground)]">Baseline Ready</div>
-                <p id="home-grade-interp" class="text-xs text-[var(--muted-foreground)] mt-0.5 leading-snug"></p>
+        <!-- 1. COMPACT APPLE-STYLE RINGS: MY PROGRESS -->
+        <section onclick="switchView('progress')" class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-4 cursor-pointer hover:border-[#C8FF00]/40 transition-colors">
+          <div class="flex items-center gap-3.5">
+            <div id="home-apple-rings" class="shrink-0 w-[108px] h-[108px] sm:w-[112px] sm:h-[112px] flex items-center justify-center"></div>
+            <div class="flex-1 min-w-0 space-y-2">
+              <div class="flex items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <h2 class="text-sm sm:text-base font-extrabold tracking-tight text-[var(--foreground)] truncate">My Progress</h2>
+                  <span id="home-grade-pill" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] shrink-0">Ready</span>
+                </div>
+                <span class="text-[11px] font-bold text-[var(--lime-text)] shrink-0 whitespace-nowrap">Stats →</span>
               </div>
-            </div>
-
-            <!-- 3-Pillar Bars + Recent Performance Sparkline -->
-            <div class="sm:col-span-8 space-y-3">
-              <div id="home-pillar-bars" class="space-y-2 text-xs"></div>
-              <div id="home-trend-spark" class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5"></div>
+              <div id="home-ring-legend" class="space-y-1 text-xs"></div>
+              <p id="home-grade-interp" class="text-[11px] text-[var(--muted-foreground)] leading-snug truncate"></p>
             </div>
           </div>
         </section>
 
         <!-- 2. TODAY'S WORKOUT (Hero Photo + Sequential Gamified Unlock) -->
-        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-4 sm:p-5 space-y-4">
+        <section class="rounded-2xl bg-[var(--card)] border border-[var(--border)] p-3.5 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <span id="today-date-label" class="text-[11px] font-bold uppercase tracking-wider text-[#FF5C39]"></span>
-              <h2 class="text-base sm:text-lg font-bold tracking-tight text-[var(--foreground)] mt-0.5">Today's Workout</h2>
+              <span id="today-date-label" class="text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-[#FF5C39]"></span>
+              <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-[var(--foreground)] leading-tight">Today's Workout</h2>
             </div>
-            <span id="campaign-pill" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] tabular-nums">Week 1 · 0/4</span>
+            <span id="campaign-pill" class="text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--foreground)] border border-[var(--border)] tabular-nums">Week 1 · 0/4</span>
           </div>
 
           <!-- 4-Step Sequential Unlock Track -->
-          <div id="week-unlock-track" class="grid grid-cols-4 gap-2"></div>
+          <div id="week-unlock-track" class="grid grid-cols-4 gap-1.5 sm:gap-2"></div>
 
           <!-- Hero Workout Card (Photographic Banner + CTA) -->
           <div id="today-workout-card"></div>
 
           <!-- Compact 6-Week Quest Path -->
-          <div class="pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="pt-2.5 border-t border-[var(--border)] space-y-1.5">
             <div class="flex items-center justify-between text-xs">
-              <span class="font-semibold text-[var(--foreground)]">6-Week Quest Path</span>
+              <span class="font-bold text-[var(--foreground)]">6-Week Quest</span>
               <span id="campaign-total-label" class="text-[var(--muted-foreground)] tabular-nums font-medium">0 / 24 workouts</span>
             </div>
             <div id="home-week-roadmap" class="grid grid-cols-6 gap-1.5 text-[11px]"></div>
@@ -368,8 +372,9 @@
           </div>
           <p id="prof-card-summary" class="text-[var(--muted-foreground)] leading-relaxed"></p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button onclick="openOnboardingWizard(true)" class="btn-lime px-3 py-1.5 rounded-lg whitespace-nowrap">Edit Profile &amp; Lifts</button>
+          <button onclick="cycleTheme()" id="btn-theme" title="Switch Dark / Light theme" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-semibold whitespace-nowrap">Dark</button>
           <button onclick="resetForNewUser()" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] whitespace-nowrap">New User</button>
         </div>
       </section>
@@ -392,8 +397,9 @@
             <span id="prog-grade-pill" class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-[#C8FF00]/15 text-[var(--lime-text)]">Baseline</span>
           </div>
           <div id="prog-grade-components" class="space-y-2.5 text-xs"></div>
+          <div id="prog-trend-spark" class="rounded-xl bg-[var(--background)] border border-[var(--border)] p-2.5"></div>
           <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed pt-1 border-t border-[var(--border)]">
-            <strong>40%</strong> progressive output vs. recent logs · <strong>35%</strong> BP-safe RPE ≤ 7 control · <strong>25%</strong> sequential consistency.
+            <strong>40%</strong> progressive output vs. recent logs · <strong>35%</strong> BP-safe RPE control · <strong>25%</strong> sequential consistency.
           </p>
         </section>
 
@@ -1541,33 +1547,49 @@ function renderPlanHome() {
   if (planSubView === 'detail') { renderWorkoutDetail(); return; }
 
   const rules = getProfileRules();
+  const tagEl = document.getElementById('home-goal-tag');
   const objEl = document.getElementById('home-objective-text');
   const rpeEl = document.getElementById('home-rpe-cap-pill');
   const pName = (state.profile && state.profile.name) ? state.profile.name.trim() : '';
-  if (objEl) objEl.textContent = (pName ? pName + ' · ' : '') + (rules.goalFocus === 'balanced' ? 'Improve endurance, agility & mobility' : 'Endurance, agility & mobility (+' + rules.goalFocus + ' focus)');
+  const focusTxt = rules.goalFocus === 'balanced' ? 'Balanced Mix' : '+' + rules.goalFocus + ' Focus';
+  if (tagEl) tagEl.textContent = '· ' + (pName ? pName + ' · ' : '') + focusTxt;
+  if (objEl) objEl.textContent = 'Improve Endurance, Agility & Mobility';
   if (rpeEl) rpeEl.textContent = rules.rpeBadge;
-  const m = computeProgressMetrics();
-  document.getElementById('home-grade-ring').innerHTML = renderGradeRingSvg(m.score, m.grade.letter, m.grade.tone);
-  document.getElementById('home-grade-headline').textContent = m.hasData ? `Grade ${m.grade.letter} · ${m.grade.label}` : 'Ready for Workout 1';
-  document.getElementById('home-grade-interp').textContent = m.interpretation;
 
-  const pillarDefs = [
-    { key: 'Endurance', color: 'var(--chart-1)', val: m.pillars.Endurance },
-    { key: 'Agility', color: 'var(--chart-2)', val: m.pillars.Agility },
-    { key: 'Mobility', color: 'var(--chart-3)', val: m.pillars.Mobility }
+  const m = computeProgressMetrics();
+  const rings = [
+    { key: 'Endurance', pct: m.pillars.Endurance, r: 46, color: '#C8FF00', textVar: 'var(--lime-text)', track: 'rgba(200,255,0,0.18)', glow: 'ring-glow-lime' },
+    { key: 'Agility',   pct: m.pillars.Agility,   r: 35, color: '#22C55E', textVar: '#22C55E',         track: 'rgba(34,197,94,0.18)', glow: 'ring-glow-green' },
+    { key: 'Mobility',  pct: m.pillars.Mobility,  r: 24, color: '#FF5C39', textVar: '#FF5C39',         track: 'rgba(255,92,57,0.18)', glow: 'ring-glow-fire' }
   ];
-  document.getElementById('home-pillar-bars').innerHTML = pillarDefs.map(p => `
-    <div class="space-y-1">
-      <div class="flex items-center justify-between">
-        <span class="font-semibold text-[var(--foreground)]">${p.key}</span>
-        <span class="text-[var(--muted-foreground)] tabular-nums font-semibold">${p.val}%</span>
+  const svgRings = rings.map(ring => {
+    const circ = 2 * Math.PI * ring.r;
+    const visualPct = ring.pct > 0 ? Math.max(8, Math.min(100, ring.pct)) : 4;
+    const dash = (visualPct / 100) * circ;
+    return `<circle cx="56" cy="56" r="${ring.r}" fill="none" stroke="${ring.track}" stroke-width="8.5" />
+      <circle cx="56" cy="56" r="${ring.r}" fill="none" stroke="${ring.color}" stroke-width="8.5" stroke-linecap="round" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}" transform="rotate(-90 56 56)" class="ring-anim ${ring.pct > 0 ? ring.glow : ''}" />`;
+  }).join('');
+  document.getElementById('home-apple-rings').innerHTML = `<svg viewBox="0 0 112 112" class="w-[108px] h-[108px] sm:w-[112px] sm:h-[112px] overflow-visible">${svgRings}<text x="56" y="61" text-anchor="middle" fill="var(--foreground)" font-size="16" font-weight="900">${m.grade.letter}</text></svg>`;
+
+  const pillEl = document.getElementById('home-grade-pill');
+  if (pillEl) {
+    if (m.hasData) {
+      pillEl.textContent = `Grade ${m.grade.letter} · ${m.score}`;
+      pillEl.className = 'text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-[#C8FF00] text-[#0A0D10] tabular-nums shrink-0';
+    } else {
+      pillEl.textContent = 'Ready';
+      pillEl.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--muted-foreground)] border border-[var(--border)] shrink-0';
+    }
+  }
+  document.getElementById('home-ring-legend').innerHTML = rings.map(ring => `
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${ring.color}"></span>
+        <span class="font-semibold text-[var(--foreground)] truncate">${ring.key}</span>
       </div>
-      <div class="w-full h-2 rounded-full bg-[var(--secondary)] overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-300" style="width:${Math.max(4, p.val)}%; background-color:${p.color}"></div>
-      </div>
-    </div>
-  `).join('');
-  document.getElementById('home-trend-spark').innerHTML = renderTrendSparklineSvg();
+      <span class="font-extrabold tabular-nums" style="color:${ring.pct > 0 ? ring.textVar : 'var(--muted-foreground)'}">${ring.pct}%</span>
+    </div>`).join('');
+  document.getElementById('home-grade-interp').textContent = m.hasData ? m.interpretation : 'Complete Workout 1 to close your rings & grade';
 
   const now = new Date(), dow = now.getDay(), isWeekend = (dow === 0 || dow === 6);
   document.getElementById('today-date-label').textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
@@ -1886,6 +1908,8 @@ function renderProgressView() {
     { label: 'BP-Safe RPE Control', val: m.rpeControlScore, max: 35, color: '#22C55E' },
     { label: 'Consistency & Logging', val: m.consistencyScore, max: 25, color: '#FF5C39' }
   ].map(c => `<div class="space-y-1"><div class="flex justify-between"><span>${c.label}</span><span class="tabular-nums text-[var(--muted-foreground)]">${c.val}/${c.max}</span></div><div class="w-full h-1.5 rounded-full bg-[var(--secondary)] overflow-hidden"><div class="h-full rounded-full" style="width:${Math.round((c.val / c.max) * 100)}%; background:${c.color}"></div></div></div>`).join('');
+  const progSpark = document.getElementById('prog-trend-spark');
+  if (progSpark) progSpark.innerHTML = renderTrendSparklineSvg();
 
   const totalExLogs = Object.values(state.exerciseLogs).flat().length;
   const safeSessions = state.sessions.filter(s => (s.rpe || 6) <= (s.seqIndex === 2 ? 5 : 7)).length;
